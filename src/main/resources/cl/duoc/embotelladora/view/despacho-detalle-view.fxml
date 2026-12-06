@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.*?>
+
+<VBox prefWidth="760.0" prefHeight="520.0" spacing="12.0"
+      xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.embotelladora.controlador.DespachoDetalleController">
+    <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <VBox spacing="3" HBox.hgrow="ALWAYS">
+            <Label fx:id="lblTituloDespacho" text="Despacho"
+                   style="-fx-font-size: 17px; -fx-font-weight: bold;"/>
+            <Label fx:id="lblClienteFecha" text="Cliente | Fecha"/>
+        </VBox>
+        <Label fx:id="lblEstado" text="PENDIENTE"
+               style="-fx-padding: 5 10 5 10; -fx-font-weight: bold; -fx-background-color: #f0f0f0;"/>
+    </HBox>
+
+    <Separator/>
+
+    <HBox fx:id="hboxAgregarProducto" spacing="8" alignment="CENTER_LEFT">
+        <Label text="Producto:"/>
+        <ComboBox fx:id="cmbProducto" promptText="Seleccione un producto..." prefWidth="320" HBox.hgrow="ALWAYS"/>
+        <Label text="Cantidad:"/>
+        <TextField fx:id="txtCantidad" promptText="Ej: 50" prefWidth="90"/>
+        <Button fx:id="btnAgregarProducto" text="Agregar producto" onAction="#agregarProducto"/>
+    </HBox>
+
+    <TableView fx:id="tablaDetalles" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn text="Código" prefWidth="90">
+                <cellValueFactory><PropertyValueFactory property="codigoProducto"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn text="Producto" prefWidth="240">
+                <cellValueFactory><PropertyValueFactory property="nombreProducto"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn text="Cantidad" prefWidth="95">
+                <cellValueFactory><PropertyValueFactory property="cantidad"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn text="Precio Aplicado ($)" prefWidth="145">
+                <cellValueFactory><PropertyValueFactory property="precioUnitario"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn text="Subtotal ($)" prefWidth="135">
+                <cellValueFactory><PropertyValueFactory property="subtotal"/></cellValueFactory>
+            </TableColumn>
+        </columns>
+    </TableView>
+
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <Label fx:id="lblResumenTotales" text="Total unidades: 0 | Monto total: $0"
+               style="-fx-font-weight: bold;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="btnConfirmar" text="Confirmar despacho" onAction="#confirmarDespacho"
+                style="-fx-font-weight: bold;"/>
+        <Button fx:id="btnCancelarDespacho" text="Cancelar despacho" onAction="#cancelarDespacho"/>
+        <Button fx:id="btnCerrar" text="Cerrar" onAction="#cerrar"/>
+    </HBox>
+
+    <Label fx:id="lblMensaje" text="" maxWidth="Infinity" wrapText="true"
+           style="-fx-padding: 8; -fx-font-weight: bold;"/>
+</VBox>

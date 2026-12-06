@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefWidth="1040.0" prefHeight="640.0"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.embotelladora.controlador.EmbotelladoraController">
+    <padding><Insets top="14" right="14" bottom="14" left="14"/></padding>
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <padding><Insets bottom="10"/></padding>
+            <Label text="Embotelladora Los Andes — Gestión de Producción, Inventario y Despachos"
+                   style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="btnRecargar" text="Recargar BD" onAction="#recargarDatos"/>
+            <Button fx:id="btnSalir" text="Salir" onAction="#salir"/>
+        </HBox>
+    </top>
+
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE">
+            <tabs>
+                <Tab text="Productos e Inventario">
+                    <content>
+                        <VBox spacing="10">
+                            <padding><Insets top="12" right="8" bottom="8" left="8"/></padding>
+
+                            <HBox spacing="8" alignment="CENTER_LEFT">
+                                <Label text="Buscar (código, nombre o tipo):"/>
+                                <TextField fx:id="txtBuscarProducto" onKeyReleased="#filtrarProductos"
+                                           promptText="Escriba para filtrar en tiempo real..."
+                                           HBox.hgrow="ALWAYS"/>
+                                <Button fx:id="btnLimpiarBusquedaProducto" text="Limpiar" onAction="#limpiarBusquedaProducto"/>
+                            </HBox>
+
+                            <TableView fx:id="tablaProductos" VBox.vgrow="ALWAYS">
+                                <columns>
+                                    <TableColumn text="Código" prefWidth="75">
+                                        <cellValueFactory><PropertyValueFactory property="codigo"/></cellValueFactory>
+                                    </TableColumn>
+                                    <TableColumn text="Tipo" prefWidth="140">
+                                        <cellValueFactory><PropertyValueFactory property="tipo"/></cellValueFactory>
+                                    </TableColumn>
+                                    <TableColumn text="Nombre" prefWidth="160">
+                                        <cellValueFactory><PropertyValueFactory property="nombre"/></cellValueFactory>
+                                    </TableColumn>
+                                    <TableColumn text="Base ($)" prefWidth="85">
+                                        <cellValueFactory><PropertyValueFactory property="precioUnitario"/></cellValueFactory>
+                                    </TableColumn>
+                                    <TableColumn text="Precio Final ($)" prefWidth="105">
+                                        <cellValueFactory><PropertyValueFactory property="precioFinal"/></cellValueFactory>
+                                    </TableColumn>
+                                    <TableColumn text="Stock" prefWidth="75">
+                                        <cellValueFactory><PropertyValueFactory property="stock"/></cellValueFactory>
+                                    </TableColumn>
+                                    <TableColumn text="Descripción" prefWidth="340">
+                                        <cellValueFactory><PropertyValueFactory property="descripcion"/></cellValueFactory>
+                                    </TableColumn>
+                                </columns>
+                            </TableView>
+
+                            <HBox spacing="10" alignment="CENTER_LEFT">
+                                <Button fx:id="btnNuevoProducto" text="Nuevo producto" onAction="#abrirNuevoProducto"
+                                        style="-fx-font-weight: bold;"/>
+                                <Button fx:id="btnEditarProducto" text="Editar producto" onAction="#abrirEditarProducto"/>
+                                <Button fx:id="btnEliminarProducto" text="Eliminar producto" onAction="#eliminarProducto"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Label text="Ingreso producción (unidades):"/>
+                                <TextField fx:id="txtCantidadProduccion" promptText="Ej: 50" prefWidth="85"/>
+                                <Button fx:id="btnAgregarStock" text="Agregar stock" onAction="#registrarProduccion"/>
+                            </HBox>
+                        </VBox>
+                    </content>
+                </Tab>
+
+                <Tab text="Clientes">
+                    <content>
+                        <HBox spacing="16">
+                            <padding><Insets top="12" right="8" bottom="8" left="8"/></padding>
+
+                            <VBox prefWidth="310" spacing="10">
+                                <Label text="Datos del cliente" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+                                <GridPane hgap="8" vgap="8">
+                                    <columnConstraints>
+                                        <ColumnConstraints minWidth="80"/>
+                                        <ColumnConstraints hgrow="ALWAYS"/>
+                                    </columnConstraints>
+                                    <Label text="RUT:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                                    <TextField fx:id="txtRutCliente" promptText="Ej: 76.123.456-7"
+                                               GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                                    <Label text="Nombre:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                                    <TextField fx:id="txtNombreCliente" promptText="Nombre o razón social"
+                                               GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                                    <Label text="Dirección:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                                    <TextField fx:id="txtDireccionCliente" promptText="Dirección de entrega"
+                                               GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                                    <Label text="Teléfono:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                                    <TextField fx:id="txtTelefonoCliente" promptText="+56 9 ..."
+                                               GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                                </GridPane>
+                                <HBox spacing="8">
+                                    <Button fx:id="btnGuardarCliente" text="Registrar" onAction="#guardarCliente"
+                                            style="-fx-font-weight: bold;"/>
+                                    <Button fx:id="btnCancelarEdicionCliente" text="Cancelar edición"
+                                            onAction="#cancelarEdicionCliente" disable="true"/>
+                                </HBox>
+                            </VBox>
+
+                            <VBox spacing="10" HBox.hgrow="ALWAYS">
+                                <HBox spacing="8" alignment="CENTER_LEFT">
+                                    <Label text="Buscar cliente (RUT o nombre):"/>
+                                    <TextField fx:id="txtBuscarCliente" onKeyReleased="#filtrarClientes"
+                                               promptText="Escriba para filtrar..."
+                                               HBox.hgrow="ALWAYS"/>
+                                </HBox>
+
+                                <TableView fx:id="tablaClientes" VBox.vgrow="ALWAYS">
+                                    <columns>
+                                        <TableColumn text="RUT" prefWidth="120">
+                                            <cellValueFactory><PropertyValueFactory property="rut"/></cellValueFactory>
+                                        </TableColumn>
+                                        <TableColumn text="Nombre" prefWidth="200">
+                                            <cellValueFactory><PropertyValueFactory property="nombre"/></cellValueFactory>
+                                        </TableColumn>
+                                        <TableColumn text="Dirección" prefWidth="220">
+                                            <cellValueFactory><PropertyValueFactory property="direccion"/></cellValueFactory>
+                                        </TableColumn>
+                                        <TableColumn text="Teléfono" prefWidth="120">
+                                            <cellValueFactory><PropertyValueFactory property="telefono"/></cellValueFactory>
+                                        </TableColumn>
+                                    </columns>
+                                </TableView>
+
+                                <HBox spacing="8" alignment="CENTER_LEFT">
+                                    <Button fx:id="btnEditarCliente" text="Editar" onAction="#editarClienteSeleccionado"/>
+                                    <Button fx:id="btnEliminarCliente" text="Eliminar" onAction="#eliminarCliente"/>
+                                </HBox>
+                            </VBox>
+                        </HBox>
+                    </content>
+                </Tab>
+
+                <Tab text="Despachos">
+                    <content>
+                        <VBox spacing="10">
+                            <padding><Insets top="12" right="8" bottom="8" left="8"/></padding>
+
+                            <HBox spacing="8" alignment="CENTER_LEFT">
+                                <Label text="N° Despacho:"/>
+                                <TextField fx:id="txtNumeroDespacho" promptText="Ej: D001" prefWidth="95"/>
+                                <Label text="Cliente:"/>
+                                <ComboBox fx:id="cmbClienteDespacho" promptText="Seleccione cliente..." prefWidth="240"/>
+                                <Label text="Fecha:"/>
+                                <TextField fx:id="txtFechaDespacho" promptText="DD/MM/AAAA" prefWidth="125"/>
+                                <Button fx:id="btnCrearDespacho" text="Crear despacho" onAction="#crearDespacho"
+                                        style="-fx-font-weight: bold;"/>
+                            </HBox>
+
+                            <HBox spacing="8" alignment="CENTER_LEFT">
+                                <Label text="Filtrar despachos (número, cliente o estado):"/>
+                                <TextField fx:id="txtBuscarDespacho" onKeyReleased="#filtrarDespachos"
+                                           promptText="Escriba para filtrar..."
+                                           HBox.hgrow="ALWAYS"/>
+                            </HBox>
+
+                            <TableView fx:id="tablaDespachos" onMouseClicked="#clicTablaDespachos" VBox.vgrow="ALWAYS">
+                                <columns>
+                                    <TableColumn text="N° Despacho" prefWidth="115">
+                                        <cellValueFactory><PropertyValueFactory property="numeroDespacho"/></cellValueFactory>
+                                    </TableColumn>
+                                    <TableColumn text="Fecha" prefWidth="115">
+                                        <cellValueFactory><PropertyValueFactory property="fecha"/></cellValueFactory>
+                                    </TableColumn>
+                                    <TableColumn text="Cliente" prefWidth="310">
+                                        <cellValueFactory><PropertyValueFactory property="nombreCliente"/></cellValueFactory>
+                                    </TableColumn>
+                                    <TableColumn text="Total Unidades" prefWidth="125">
+                                        <cellValueFactory><PropertyValueFactory property="totalUnidades"/></cellValueFactory>
+                                    </TableColumn>
+                                    <TableColumn text="Monto Total ($)" prefWidth="140">
+                                        <cellValueFactory><PropertyValueFactory property="total"/></cellValueFactory>
+                                    </TableColumn>
+                                    <TableColumn text="Estado" prefWidth="130">
+                                        <cellValueFactory><PropertyValueFactory property="estado"/></cellValueFactory>
+                                    </TableColumn>
+                                </columns>
+                            </TableView>
+
+                            <HBox spacing="10" alignment="CENTER_RIGHT">
+                                <Label text="Seleccione un despacho y presione el botón (o doble clic) para ver su detalle."/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Button fx:id="btnGestionarDespacho" text="Ver / Gestionar detalle"
+                                        onAction="#abrirDetalleDespacho" style="-fx-font-weight: bold;"/>
+                            </HBox>
+                        </VBox>
+                    </content>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </center>
+
+    <bottom>
+        <Label fx:id="lblMensaje" text="Sistema listo." maxWidth="Infinity" wrapText="true"
+               style="-fx-padding: 9; -fx-background-color: #edf6ec; -fx-text-fill: #247a3b; -fx-font-weight: bold;"/>
+    </bottom>
+</BorderPane>
