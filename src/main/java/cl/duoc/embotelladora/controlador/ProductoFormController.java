@@ -46,7 +46,7 @@ public class ProductoFormController {
     @FXML
     private void initialize() {
         cmbTipo.getItems().addAll("Bebida Carbonatada", "Bebida Natural", "Agua Embotellada");
-        cmbTipo.setValue("Bebida Carbonatada");
+        cmbTipo.setValue(null); // <<<--- CAMBIO 2: FORMULARIO AHORA ABRE EN BLANCO
         cmbTipoAgua.getItems().addAll("Purificada", "Mineral", "Saborizada");
         cmbTipoAgua.setValue("Purificada");
         actualizarCamposPorTipo();
@@ -128,6 +128,11 @@ public class ProductoFormController {
             return;
         }
 
+        if (txtNombre.getText().trim() == null || txtNombre.getText().trim().isEmpty()) {
+            lblError.setText("El nombre no puede estar vacío"); // <<<---- CAMBIO 3: EL NOMBRE VACIO TIRA ERROR PRIMERO
+            return;
+        }
+
         double precio;
         try {
             precio = Double.parseDouble(txtPrecio.getText().trim().replace(',', '.'));
@@ -154,7 +159,7 @@ public class ProductoFormController {
 
         try {
             String codigo = txtCodigo.getText();
-            String nombre = txtNombre.getText();
+            // String nombre = txtNombre.getText();  <<<--- CAMBIO 3: NO PONER NOMBRE AHORA LANZA ERROR
 
             if ("Bebida Carbonatada".equals(tipo)) {
                 double gas;
@@ -165,7 +170,7 @@ public class ProductoFormController {
                     return;
                 }
                 productoResultado = new BebidaCarbonatada(
-                        codigo, nombre, precio, stock, volumen,
+                        codigo, txtNombre.getText(), precio, stock, volumen,
                         gas, txtSabor.getText(), chkRetornable.isSelected()
                 );
             } else if ("Bebida Natural".equals(tipo)) {
@@ -177,11 +182,11 @@ public class ProductoFormController {
                     return;
                 }
                 productoResultado = new BebidaNatural(
-                        codigo, nombre, precio, stock, volumen, porcentaje, chkConservantes.isSelected()
+                        codigo, txtNombre.getText(), precio, stock, volumen, porcentaje, chkConservantes.isSelected()
                 );
             } else {
                 productoResultado = new AguaEmbotellada(
-                        codigo, nombre, precio, stock, volumen, cmbTipoAgua.getValue(), txtOrigen.getText()
+                        codigo, txtNombre.getText(), precio, stock, volumen, cmbTipoAgua.getValue(), txtOrigen.getText()
                 );
             }
 

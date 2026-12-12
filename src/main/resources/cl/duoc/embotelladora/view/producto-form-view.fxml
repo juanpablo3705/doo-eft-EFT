@@ -4,7 +4,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<VBox prefWidth="460.0" spacing="12.0"
+<VBox prefWidth="460.0" prefHeight="550.0" spacing="12.0"
       xmlns="http://javafx.com/javafx/21"
       xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="cl.duoc.embotelladora.controlador.ProductoFormController">

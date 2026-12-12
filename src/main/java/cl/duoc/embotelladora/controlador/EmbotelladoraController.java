@@ -190,7 +190,7 @@ public class EmbotelladoraController {
     private void eliminarProducto() {
         Producto seleccionado = tablaProductos.getSelectionModel().getSelectedItem();
         if (seleccionado == null) {
-            mostrarMensaje("Seleccione un producto de la tabla para eliminar.", false);
+            mostrarMensaje("TEXTO CAMBIADO CAMBIO 1: Seleccione un producto de la tabla para eliminar.", false);
             return;
         }
         try {
